@@ -1,0 +1,68 @@
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/federation/v2.3"
+    import: ["@key", "@shareable"]
+  )
+
+scalar Time
+
+type Load @key(fields: "id") {
+  id: ID!
+  originUnit: String
+  originStreet: String
+  originBarangay: String
+  originCity: String
+  originProvince: String
+  originZIPCode: String
+  originLongitude: Float
+  originLatitude: Float
+
+  destinationUnit: String
+  destinationStreet: String
+  destinationBarangay: String
+  destinationCity: String
+  destinationProvince: String
+  destinationZIPCode: String
+  destinationLongitude: Float
+  destinationLatitude: Float
+  weight: Int!
+  dimension: Float!
+  price: Float!
+  pickupTime: Time!
+  deliveryTime: Time!
+}
+
+input InputLoad {
+  originUnit: String
+  originStreet: String
+  originBarangay: String
+  originCity: String
+  originProvince: String
+  originZIPCode: String
+  originLongitude: Float
+  originLatitude: Float
+
+  destinationUnit: String
+  destinationStreet: String
+  destinationBarangay: String
+  destinationCity: String
+  destinationProvince: String
+  destinationZIPCode: String
+  destinationLongitude: Float
+  destinationLatitude: Float
+
+  weight: Int!
+  dimension: Float!
+  price: Float!
+  pickupTime: Time!
+  deliveryTime: Time!
+}
+
+type Query {
+  loads: [Load!]!
+  load(id: ID!): Load
+}
+
+type Mutation {
+  createLoad(input: InputLoad!): Load!
+}
